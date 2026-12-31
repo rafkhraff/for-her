@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Happy New Year, Kak Mara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy-1:#070d24;
+    --navy-2:#0b1434;
+    --navy-3:#16235c;
+    --ink:#f4f1e6;
+    --ink-soft:#c9cdea;
+    --gold:#f2c96d;
+    --gold-2:#ffe3a3;
+    --pink:#ff9ec4;
+    --teal:#7fe3d0;
+    --paper:#fdf6e3;
+    --paper-ink:#3d3350;
+    --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 70% at 50% -10%, #23347c 0%, transparent 55%),
+      radial-gradient(90% 60% at 85% 110%, #1b2a66 0%, transparent 60%),
+      linear-gradient(180deg,var(--navy-2) 0%,var(--navy-1) 70%,#05081a 100%);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.25rem}
+
+  /* ---------- langit: bintang, bulan, awan ---------- */
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  #stars i{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:twinkle var(--tw,3s) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+  .moon{
+    position:fixed;top:5vh;right:7vw;width:clamp(44px,8vw,74px);aspect-ratio:1;z-index:0;
+    border-radius:50%;
+    background:radial-gradient(circle at 38% 35%,#fffbe8,#f6e3ac 60%,#e8c97e);
+    box-shadow:0 0 34px 8px rgba(246,227,172,.35),0 0 90px 30px rgba(246,227,172,.12);
+    pointer-events:none;
+  }
+  .cloud{
+    position:fixed;z-index:1;pointer-events:none;border-radius:999px;
+    background:radial-gradient(closest-side,rgba(52,68,140,.85),rgba(30,42,96,.55) 70%,transparent);
+    filter:blur(6px);
+    animation:drift linear infinite;
+  }
+  .cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+  .cloud::before{width:55%;height:160%;left:14%;top:-80%}
+  .cloud::after{width:40%;height:120%;right:12%;top:-55%}
+  @keyframes drift{from{transform:translateX(-16vw)}to{transform:translateX(116vw)}}
+  #fireworks{position:fixed;inset:0;z-index:3;pointer-events:none}
+
+  /* ---------- slide ---------- */
+  .stage{
+    position:fixed;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(16px + var(--bottom-pad));
+  }
+  .stage:not(.active){display:none}
+  .stage.active{animation:stageIn .8s ease both}
+  @keyframes stageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- slide 1: roket & kucing ---------- */
+  .whisper{
+    margin-top:2vh;text-align:center;width:min(88vw,580px);color:var(--ink-soft);
+    font-size:clamp(.95rem,2.6vw,1.1rem);font-weight:600;letter-spacing:.02em;
+    transition:opacity .5s;
+  }
+  .whisper b{color:var(--gold-2)}
+  body.launched .whisper{opacity:0}
+
+  .launch-zone{position:relative;flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  #rocket-btn{
+    position:relative;z-index:4;width:clamp(132px,26vw,208px);
+    margin-bottom:15vh;padding:6px;
+    transition:transform 1.7s cubic-bezier(.55,-.1,.75,.4),opacity .4s 1.55s;
+    filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
+  }
+  #rocket-btn svg{display:block;animation:bob 3.2s ease-in-out infinite}
+  #rocket-btn:hover svg{animation-duration:1.1s}
+  #rocket-btn:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:24px}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+  body.launched #rocket-btn{
+    animation:none;pointer-events:none;
+    transform:translateY(-118vh) rotate(3deg) scale(.72);opacity:0;
+  }
+  .flame{transform-origin:50% 0;animation:flicker .28s ease-in-out infinite alternate}
+  body.launched .flame{animation-duration:.12s}
+  @keyframes flicker{from{transform:scaleY(.82) scaleX(.94)}to{transform:scaleY(1.18) scaleX(1.05)}}
+  .smoke{
+    position:absolute;left:50%;bottom:13.5vh;z-index:3;pointer-events:none;
+    width:150px;height:44px;transform:translateX(-50%);
+  }
+  .smoke i{
+    position:absolute;bottom:0;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(210,218,245,.85),rgba(150,162,214,0));
+    animation:puff 2.6s ease-out infinite;
+  }
+  @keyframes puff{
+    0%{transform:translate(0,0) scale(.35);opacity:.85}
+    100%{transform:translate(var(--dx,0),16px) scale(1.5);opacity:0}
+  }
+  body.launched .smoke i{animation-duration:.9s}
+
+  .hill{
+    position:absolute;left:50%;bottom:-24vh;z-index:2;
+    width:170vw;height:42vh;transform:translateX(-50%);
+    background:radial-gradient(60% 100% at 50% 0%,#101c4a 0%,#0a1233 55%,#060b24 100%);
+    border-radius:50% 50% 0 0;
+    box-shadow:0 -2px 0 rgba(159,178,255,.18) inset;
+  }
+  .cats{
+    position:absolute;left:50%;bottom:calc(4.5vh + var(--bottom-pad));z-index:4;
+    transform:translateX(-50%);
+    display:flex;align-items:flex-end;gap:clamp(2px,2vw,18px);
+  }
+  .cat{width:clamp(70px,16vw,118px);height:auto;overflow:visible}
+  .cat .tail{transform-origin:88% 92%;animation:wag 2.4s ease-in-out infinite alternate}
+  .cat:nth-child(2) .tail{animation-delay:.5s}
+  .cat:nth-child(3) .tail{animation-delay:1s}
+  @keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(11deg)}}
+  .cat .eyes{animation:blink 4.6s infinite;transform-origin:50% 42%}
+  .cat:nth-child(2) .eyes{animation-delay:1.4s}
+  .cat:nth-child(3) .eyes{animation-delay:2.6s}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  body.launched .cat{animation:hop .55s ease-in-out infinite alternate}
+  body.launched .cat:nth-child(2){animation-delay:.16s}
+  body.launched .cat:nth-child(3){animation-delay:.32s}
+  @keyframes hop{from{transform:translateY(0)}to{transform:translateY(-13px) rotate(-2deg)}}
+
+  .tap-hint{
+    position:absolute;left:50%;top:11%;z-index:5;
+    transform:translateX(-50%);white-space:nowrap;
+    font-family:"Caveat",cursive;font-size:clamp(1.35rem,4.5vw,1.7rem);color:var(--gold-2);
+    animation:nudge 1.8s ease-in-out infinite;transition:opacity .4s;pointer-events:none;
+    text-shadow:0 2px 14px rgba(0,0,0,.6);
+  }
+  @keyframes nudge{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+  body.launched .tap-hint{opacity:0}
+
+  /* tulisan Happy New Year */
+  .greeting{
+    position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;pointer-events:none;
+    padding:0 18px 16vh;
+  }
+  .greeting h1{
+    font-family:"DM Serif Display",serif;font-weight:400;line-height:1.04;
+    font-size:clamp(2.9rem,11.5vw,6.4rem);letter-spacing:.01em;
+    background:linear-gradient(180deg,#fff6d8 8%,var(--gold) 55%,#d99a35 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(242,201,109,.35));
+    opacity:0;transform:translateY(34px) scale(.92);
+  }
+  .greeting h1 em{font-style:italic}
+  .greeting .year{
+    margin-top:14px;font-weight:800;letter-spacing:.55em;text-indent:.55em;
+    font-size:clamp(.85rem,3vw,1.05rem);color:var(--ink);
+    opacity:0;transform:translateY(18px);
+  }
+  .greeting .year span{color:var(--gold)}
+  body.celebrated .greeting h1{animation:riseIn 1.1s cubic-bezier(.2,.9,.3,1.25) forwards}
+  body.celebrated .greeting .year{animation:riseIn .9s .45s ease forwards}
+  @keyframes riseIn{to{opacity:1;transform:none}}
+  #to-book{
+    display:none;
+    margin-top:30px;opacity:0;transform:translateY(16px);
+    padding:13px 30px;border-radius:999px;font-weight:800;font-size:1.02rem;
+    color:#241a05;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    box-shadow:0 10px 30px rgba(242,201,109,.4);
+    transition:opacity .7s,transform .7s;
+  }
+  #to-book:hover{transform:translateY(-2px)}
+  body.celebrated #to-book{display:block;pointer-events:auto;animation:riseIn .7s 1.15s ease forwards}
+
+  /* ---------- slide 2: rak buku ---------- */
+  #stage-book{justify-content:flex-start}
+  .shelf-caption{
+    margin-top:1vh;text-align:center;z-index:4;
+    font-family:"Caveat",cursive;font-size:clamp(1.5rem,5vw,2rem);color:var(--gold-2);
+    text-shadow:0 2px 16px rgba(0,0,0,.65);min-height:1.4em;
+  }
+  .shelf-wrap{
+    position:relative;z-index:2;margin-top:3vh;
+    width:min(680px,94vw);
+    transition:filter .7s,opacity .7s;
+  }
+  body.book-out .shelf-wrap{filter:blur(3px) brightness(.55)}
+  .shelf{
+    position:relative;display:flex;align-items:flex-end;gap:5px;
+    padding:0 20px;
+  }
+  .spine{
+    flex:1 1 auto;min-width:14px;border-radius:5px 5px 2px 2px;position:relative;
+    box-shadow:inset -4px 0 6px rgba(0,0,0,.35),inset 3px 0 4px rgba(255,255,255,.14);
+  }
+  .spine::after{
+    content:"";position:absolute;left:18%;right:18%;top:9%;height:2px;
+    background:rgba(255,227,163,.55);border-radius:2px;
+    box-shadow:0 7px 0 rgba(255,227,163,.35);
+  }
+  .spine.lean{transform:rotate(9deg);transform-origin:bottom left;margin-left:9px}
+  .plank{
+    height:16px;border-radius:4px;margin-top:-1px;
+    background:linear-gradient(180deg,#8a5a33,#6b4223 55%,#4e2e16);
+    box-shadow:0 14px 28px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,214,160,.35);
+  }
+  #special-spine{
+    flex:none;width:52px;height:196px;padding:0;position:relative;
+    border-radius:6px 6px 2px 2px;
+    background:linear-gradient(180deg,#175e63,#0f4249 60%,#0a3138);
+    box-shadow:0 0 0 2px rgba(242,201,109,.0),0 0 22px rgba(127,227,208,.0),
+      inset -5px 0 7px rgba(0,0,0,.4),inset 3px 0 4px rgba(255,255,255,.16);
+    animation:glow 2.2s ease-in-out infinite alternate;
+  }
+  @keyframes glow{
+    from{box-shadow:0 0 6px rgba(127,227,208,.25),inset -5px 0 7px rgba(0,0,0,.4),inset 3px 0 4px rgba(255,255,255,.16)}
+    to{box-shadow:0 0 26px rgba(127,227,208,.75),0 0 44px rgba(242,201,109,.35),inset -5px 0 7px rgba(0,0,0,.4),inset 3px 0 4px rgba(255,255,255,.16)}
+  }
+  #special-spine span{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    writing-mode:vertical-rl;font-family:"Caveat",cursive;font-size:1.25rem;color:var(--gold-2);
+    letter-spacing:.06em;
+  }
+  #special-spine .star{position:absolute;top:10px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:.95rem}
+  .shelf-row-2{margin-top:26px;opacity:.92}
+  .plant{margin-left:auto;flex:none;width:56px}
+  #back-to-rocket{
+    margin-top:clamp(20px,4vh,36px);z-index:4;
+    padding:13px 30px;border-radius:999px;font-weight:800;font-size:1rem;
+    color:#241a05;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    box-shadow:0 10px 30px rgba(242,201,109,.35);
+    transition:transform .25s,box-shadow .25s;
+  }
+  #back-to-rocket:hover{transform:translateY(-2px)}
+  #back-to-rocket:focus-visible{outline:3px solid var(--gold-2);outline-offset:4px}
+  /* setelah buku kembali ke rak, tombolnya menyala biar gampang ketemu */
+  #back-to-rocket.ready{animation:homeReady 1.5s ease-in-out infinite alternate}
+  @keyframes homeReady{
+    from{box-shadow:0 10px 26px rgba(242,201,109,.35)}
+    to{box-shadow:0 12px 42px rgba(242,201,109,.85)}
+  }
+  @media (max-height:720px){
+    .shelf-row-2{display:none}
+  }
+
+  /* ---------- bukunya ---------- */
+  #book-zone{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;
+    padding:16px 12px calc(14px + var(--bottom-pad));
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .6s,visibility 0s .6s;
+  }
+  #book-zone.present{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s}
+  .book-scene{perspective:1800px}
+  .book{
+    position:relative;
+    width:min(880px,95vw);height:min(580px,72dvh);
+    transform:translateX(-25%) scale(.94);
+    transition:transform 1.15s cubic-bezier(.3,.8,.3,1);
+    transform-style:preserve-3d;
+  }
+  #book-zone.open .book{transform:translateX(0) scale(1)}
+  #book-zone.returning .book{transform:translateX(-25%) translateY(-16vh) scale(.22);opacity:0;transition:transform .95s cubic-bezier(.5,0,.8,.4),opacity .8s .15s}
+  #book-zone.arriving .book{animation:arrive .95s cubic-bezier(.2,.9,.3,1.15)}
+  @keyframes arrive{from{transform:translateX(-25%) translateY(-15vh) scale(.25);opacity:0}}
+
+  .page{
+    position:absolute;top:0;right:0;width:50%;height:100%;
+    background:
+      linear-gradient(90deg,rgba(120,90,40,.28),transparent 7%),
+      linear-gradient(180deg,#fffaf0,var(--paper) 30%,#f7ead0);
+    border-radius:4px 14px 14px 4px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(160,125,60,.25);
+    color:var(--paper-ink);
+  }
+  .letter-scroll{
+    height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:clamp(22px,4.5vw,42px) clamp(20px,4vw,44px) 34px;
+    scrollbar-width:thin;scrollbar-color:#c9a45c transparent;
+    font-size:clamp(.98rem,2.5vw,1.06rem);line-height:1.72;font-weight:600;
+  }
+  .letter-scroll::-webkit-scrollbar{width:5px}
+  .letter-scroll::-webkit-scrollbar-thumb{background:#c9a45c;border-radius:4px}
+  .letter-scroll .dear{
+    font-family:"Caveat",cursive;font-size:clamp(1.9rem,5.5vw,2.5rem);font-weight:700;
+    color:#8a5a1d;margin-bottom:10px;line-height:1.15;
+  }
+  .letter-scroll p{margin-bottom:1.05em}
+  .letter-scroll .signoff{
+    font-family:"Caveat",cursive;font-size:clamp(1.45rem,4.5vw,1.8rem);
+    color:#8a5a1d;margin-top:1.2em;line-height:1.3;
+  }
+  .letter-scroll .end-mark{text-align:center;color:#c9a45c;letter-spacing:.5em;margin-top:18px}
+
+  .cover{
+    position:absolute;top:0;left:50%;width:50%;height:100%;z-index:3;
+    transform-origin:left center;transform-style:preserve-3d;
+    transition:transform 1.25s cubic-bezier(.35,.75,.3,1);
+    cursor:pointer;
+  }
+  #book-zone.open .cover{transform:rotateY(-180deg);cursor:default}
+  .cover-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:4px 16px 16px 4px;overflow:hidden;
+  }
+  .cover-front{
+    background:
+      radial-gradient(90% 55% at 50% 0%,rgba(127,227,208,.28),transparent 60%),
+      linear-gradient(160deg,#1a6a70,#0f4249 55%,#0a2f3a);
+    box-shadow:0 30px 60px rgba(0,0,0,.6),inset 6px 0 12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(242,201,109,.35);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:28px 22px;gap:10px;
+  }
+  .cover-front::before{
+    content:"";position:absolute;inset:14px;border:1.5px solid rgba(242,201,109,.55);
+    border-radius:3px 12px 12px 3px;pointer-events:none;
+  }
+  .cover-front .for{
+    font-weight:800;letter-spacing:.42em;text-indent:.42em;font-size:.72rem;color:var(--teal);
+  }
+  .cover-front h2{
+    font-family:"DM Serif Display",serif;font-weight:400;color:var(--gold-2);
+    font-size:clamp(2rem,6.5vw,3rem);line-height:1.12;
+  }
+  .cover-front .cover-cat{width:clamp(96px,24vw,138px);margin-top:4px}
+  .cover-front .open-hint{
+    font-family:"Caveat",cursive;font-size:1.35rem;color:#eaf6f2;margin-top:2px;
+    animation:nudge2 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .cover-back{
+    transform:rotateY(180deg);
+    background:
+      linear-gradient(270deg,rgba(120,90,40,.28),transparent 7%),
+      linear-gradient(180deg,#fffaf0,var(--paper) 30%,#f7ead0);
+    border-radius:14px 4px 4px 14px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(160,125,60,.25);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px 26px;gap:14px;color:var(--paper-ink);
+  }
+  .cover-back .inside-cat{width:clamp(110px,22vw,160px)}
+  .cover-back p{
+    font-family:"Caveat",cursive;font-size:clamp(1.4rem,4vw,1.75rem);line-height:1.35;color:#6d5570;
+    max-width:26ch;
+  }
+  .cover-back .gold-line{width:64px;height:2px;background:linear-gradient(90deg,transparent,#c9a45c,transparent)}
+
+  #close-book{
+    display:none;
+    padding:12px 28px;border-radius:999px;font-weight:800;font-size:1rem;
+    color:#241a05;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    box-shadow:0 10px 28px rgba(242,201,109,.35);
+    opacity:0;transform:translateY(12px);pointer-events:none;
+    transition:opacity .6s .55s,transform .6s .55s;
+  }
+  #book-zone.open #close-book{display:block;animation:riseIn .6s .55s ease forwards;pointer-events:auto}
+  .book-caption{
+    font-family:"Caveat",cursive;font-size:clamp(1.35rem,4.5vw,1.65rem);color:var(--gold-2);
+    text-shadow:0 2px 14px rgba(0,0,0,.65);text-align:center;min-height:1.3em;
+    transition:opacity .4s;
+  }
+  #book-zone.open .book-caption{opacity:0}
+
+  /* ---------- tombol musik ---------- */
+  #music-btn{
+    position:fixed;right:16px;bottom:calc(16px + var(--bottom-pad));z-index:20;
+    width:50px;height:50px;border-radius:50%;font-size:1.25rem;
+    display:none;align-items:center;justify-content:center;
+    background:rgba(18,28,72,.72);border:1.5px solid rgba(242,201,109,.55);
+    color:var(--gold-2);backdrop-filter:blur(6px);
+  }
+  body.launched #music-btn{display:flex;animation:popIn .6s ease both}
+  @keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  #music-btn.playing{animation:noteGlow 1.6s ease-in-out infinite alternate}
+  @keyframes noteGlow{from{box-shadow:0 0 4px rgba(242,201,109,.25)}to{box-shadow:0 0 18px rgba(242,201,109,.75)}}
+
+  /* ---------- responsive: HP ---------- */
+  @media (max-width:640px){
+    .book{width:94vw;height:min(600px,74dvh);transform:translateX(0) scale(.97)}
+    #book-zone.open .book{transform:translateX(0) scale(1)}
+    #book-zone.returning .book{transform:translateY(-16vh) scale(.22)}
+    #book-zone.arriving .book{animation-name:arriveM}
+    @keyframes arriveM{from{transform:translateY(-15vh) scale(.25);opacity:0}}
+    .page{width:100%}
+    .cover{left:0;width:100%}
+    .cover-back{display:none}
+    #special-spine{width:46px;height:172px}
+    .shelf{padding:0 10px;gap:4px}
+    .shelf-row-2{display:none}
+    .cats{bottom:calc(3.5vh + var(--bottom-pad))}
+    #rocket-btn{margin-bottom:16.5vh}
+    .tap-hint{top:9%}
+    .greeting{padding-bottom:20vh}
+    .moon{top:12vh;right:6vw;width:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.3s!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     LAGU: file-nya ada di folder assets/lagu.mp3
+     Kalau mau ganti lagu, timpa saja file itu dengan mp3 lain
+     (nama file tetap "lagu.mp3"), atau ubah src di bawah ini.
+     Lagu mulai terputar begitu roket dipencet.
+     ============================================================ -->
+<audio id="lagu" loop preload="auto">
+  <source src="bestpart.mp3" type="audio/mpeg">
+</audio>
+<button id="music-btn" type="button" aria-label="Putar atau jeda lagu" title="Lagu">♪</button>
+
+<!-- ================= SLIDE 1: ROKET ================= -->
+<section class="stage active" id="stage-rocket" aria-label="Roket tahun baru">
+
+  <div class="launch-zone">
+    <div class="hill" aria-hidden="true"></div>
+
+    <div class="smoke" aria-hidden="true">
+      <i style="left:8px;width:52px;height:52px;--dx:-46px"></i>
+      <i style="left:48px;width:64px;height:64px;--dx:0px;animation-delay:.7s"></i>
+      <i style="left:92px;width:52px;height:52px;--dx:46px;animation-delay:1.3s"></i>
+      <i style="left:30px;width:44px;height:44px;--dx:-22px;animation-delay:1.9s"></i>
+      <i style="left:74px;width:44px;height:44px;--dx:24px;animation-delay:.35s"></i>
+    </div>
+
+    <button id="rocket-btn" type="button" aria-label="Pencet roketnya untuk meluncur">
+      <svg viewBox="0 0 200 300" role="img" aria-label="Roket">
+        <!-- api -->
+        <g class="flame">
+          <path d="M100 252 C84 272 88 292 100 300 C112 292 116 272 100 252Z" fill="#ff8a3d"/>
+          <path d="M100 252 C91 266 93 282 100 289 C107 282 109 266 100 252Z" fill="#ffc94d"/>
+          <path d="M100 252 C96 261 97 271 100 276 C103 271 104 261 100 252Z" fill="#fff3c4"/>
+        </g>
+        <!-- sirip -->
+        <path d="M58 196 C34 222 28 248 34 262 C48 254 60 246 66 236Z" fill="#e05260"/>
+        <path d="M142 196 C166 222 172 248 166 262 C152 254 140 246 134 236Z" fill="#e05260"/>
+        <!-- badan -->
+        <path d="M100 8 C128 40 140 84 140 140 L140 222 C140 240 126 252 100 252 C74 252 60 240 60 222 L60 140 C60 84 72 40 100 8Z" fill="#f6f3ea"/>
+        <path d="M100 8 C128 40 140 84 140 140 L140 160 L60 160 L60 140 C60 84 72 40 100 8Z" fill="#fdfbf4"/>
+        <!-- hidung -->
+        <path d="M100 8 C114 24 124 44 131 68 L69 68 C76 44 86 24 100 8Z" fill="#e05260"/>
+        <!-- garis emas -->
+        <rect x="60" y="196" width="80" height="10" fill="#f2c96d"/>
+        <rect x="60" y="222" width="80" height="8" fill="#175e63"/>
+        <!-- jendela -->
+        <circle cx="100" cy="128" r="27" fill="#175e63"/>
+        <circle cx="100" cy="128" r="21" fill="#a8e6f5"/>
+        <circle cx="92" cy="120" r="7" fill="#ffffff" opacity=".85"/>
+        <!-- bintang kecil di badan -->
+        <path d="M82 176 l2.6 5.6 6 .7 -4.4 4.1 1.2 5.9 -5.4-3 -5.4 3 1.2-5.9 -4.4-4.1 6-.7Z" fill="#f2c96d"/>
+        <path d="M118 176 l2.6 5.6 6 .7 -4.4 4.1 1.2 5.9 -5.4-3 -5.4 3 1.2-5.9 -4.4-4.1 6-.7Z" fill="#f2c96d"/>
+      </svg>
+    </button>
+
+    <p class="tap-hint">klik roketnya kak ↓</p>
+
+    <!-- kucing-kucing di bawah roket -->
+    <div class="cats" aria-hidden="true">
+      <!-- kucing oren -->
+      <svg class="cat" viewBox="0 0 120 110">
+        <path class="tail" d="M96 100 C116 96 118 70 104 60 C116 76 110 92 94 92Z" fill="#e8862e"/>
+        <ellipse cx="58" cy="86" rx="34" ry="24" fill="#f49b3f"/>
+        <path d="M34 44 L30 20 L52 32Z" fill="#f49b3f"/><path d="M82 44 L86 20 L64 32Z" fill="#f49b3f"/>
+        <path d="M37 40 L35 27 L47 34Z" fill="#ffd9c2"/><path d="M79 40 L81 27 L69 34Z" fill="#ffd9c2"/>
+        <circle cx="58" cy="52" r="27" fill="#f7a94e"/>
+        <path d="M58 2 L44 30 L72 30Z" fill="#7fe3d0"/><circle cx="58" cy="4" r="5" fill="#ff9ec4"/>
+        <g class="eyes" fill="#33304a"><circle cx="48" cy="52" r="3.2"/><circle cx="68" cy="52" r="3.2"/></g>
+        <path d="M55 59 q3 3 6 0" stroke="#33304a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="59" r="4.5" fill="#ffb3a0" opacity=".8"/><circle cx="76" cy="59" r="4.5" fill="#ffb3a0" opacity=".8"/>
+        <ellipse cx="44" cy="106" rx="9" ry="4.5" fill="#f7a94e"/><ellipse cx="72" cy="106" rx="9" ry="4.5" fill="#f7a94e"/>
+      </svg>
+      <!-- kucing putih -->
+      <svg class="cat" viewBox="0 0 120 110" style="width:clamp(84px,19vw,138px)">
+        <path class="tail" d="M96 100 C116 96 118 70 104 60 C116 76 110 92 94 92Z" fill="#e8e2d4"/>
+        <ellipse cx="58" cy="86" rx="34" ry="24" fill="#fbf7ec"/>
+        <path d="M34 44 L30 20 L52 32Z" fill="#fbf7ec"/><path d="M82 44 L86 20 L64 32Z" fill="#fbf7ec"/>
+        <path d="M37 40 L35 27 L47 34Z" fill="#ffc4d6"/><path d="M79 40 L81 27 L69 34Z" fill="#ffc4d6"/>
+        <circle cx="58" cy="52" r="27" fill="#fffdf6"/>
+        <path d="M58 0 L43 30 L73 30Z" fill="#ff9ec4"/><circle cx="58" cy="3" r="5.5" fill="#f2c96d"/>
+        <path d="M50 17 h16 M46.5 24 h23" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <g class="eyes" fill="#33304a"><circle cx="48" cy="52" r="3.2"/><circle cx="68" cy="52" r="3.2"/></g>
+        <path d="M55 59 q3 3 6 0" stroke="#33304a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="59" r="4.5" fill="#ffc4d6" opacity=".9"/><circle cx="76" cy="59" r="4.5" fill="#ffc4d6" opacity=".9"/>
+        <ellipse cx="44" cy="106" rx="9" ry="4.5" fill="#fffdf6"/><ellipse cx="72" cy="106" rx="9" ry="4.5" fill="#fffdf6"/>
+      </svg>
+      <!-- kucing abu -->
+      <svg class="cat" viewBox="0 0 120 110">
+        <path class="tail" d="M96 100 C116 96 118 70 104 60 C116 76 110 92 94 92Z" fill="#4a4e6e"/>
+        <ellipse cx="58" cy="86" rx="34" ry="24" fill="#5b5f82"/>
+        <path d="M34 44 L30 20 L52 32Z" fill="#5b5f82"/><path d="M82 44 L86 20 L64 32Z" fill="#5b5f82"/>
+        <path d="M37 40 L35 27 L47 34Z" fill="#9aa0c4"/><path d="M79 40 L81 27 L69 34Z" fill="#9aa0c4"/>
+        <circle cx="58" cy="52" r="27" fill="#676c92"/>
+        <path d="M58 2 L44 30 L72 30Z" fill="#f2c96d"/><circle cx="58" cy="4" r="5" fill="#7fe3d0"/>
+        <g class="eyes" fill="#191b30"><circle cx="48" cy="52" r="3.2"/><circle cx="68" cy="52" r="3.2"/></g>
+        <path d="M55 59 q3 3 6 0" stroke="#191b30" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="59" r="4.5" fill="#ff9ec4" opacity=".65"/><circle cx="76" cy="59" r="4.5" fill="#ff9ec4" opacity=".65"/>
+        <ellipse cx="44" cy="106" rx="9" ry="4.5" fill="#676c92"/><ellipse cx="72" cy="106" rx="9" ry="4.5" fill="#676c92"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="greeting">
+    <h1>Happy<br /><em>New Year</em></h1>
+    <p class="year"><span>✦</span> 2027 <span>✦</span></p>
+    <button id="to-book" type="button">i have something for u kak →</button>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2: RAK BUKU & BUKU ================= -->
+<section class="stage" id="stage-book" aria-label="Rak buku">
+  <p class="shelf-caption" id="shelf-caption">di rak ini ada satu buku buat kamu kak</p>
+
+  <div class="shelf-wrap" aria-hidden="false">
+    <div class="shelf" id="shelf-main"></div>
+    <div class="plank"></div>
+    <div class="shelf shelf-row-2" id="shelf-second"></div>
+    <div class="plank shelf-row-2" style="margin-top:-1px"></div>
+  </div>
+
+  <button id="back-to-rocket" type="button">← back to home</button>
+
+  <!-- bukunya, muncul dari rak -->
+  <div id="book-zone" aria-hidden="true">
+    <p class="book-caption" id="book-caption">ini bukunya, kak.</p>
+    <div class="book-scene">
+      <div class="book" id="book">
+        <!-- halaman isi surat -->
+        <div class="page">
+          <div class="letter-scroll" id="letter-scroll">
+            <p class="dear">dear, kak mara.</p>
+            <p>happy new year kak! hope this new year treats u right, keeps u happy, and makes life easier for u in every way. wishing u nothing but good vibes.</p>
+            <p>di tahun yang baru ini, aku berharap banyak hal baik datang ke kehidupan kakak. semoga segala sesuatu yang sedang kakak usahakan bisa menemukan jalannya masing-masing, termasuk perjalanan menuju sempro nanti. i really hope everything goes well, all the hard work finally pays off, and u get the result that you've been hoping for. semoga nanti ada banyak alasan buat kakak tersenyum dan bangga sama diri sendiri, karena i know you've come this far for a reason.</p>
+            <p>oh iya, aku juga mau bilang thank u for being such a wonderful person. terima kasih karena udah jadi seseorang yang baik, ramah, dan selalu punya ruang buat dengerin cerita orang lain. mungkin kakak nggak pernah benar-benar sadar, tapi hal-hal sederhana yang kakak lakukan bisa punya arti yang lebih besar buat orang lain. sometimes, a little kindness can make someone's day better, and i hope u know that you've been that kind of person.</p>
+            <p>aku harap kakak juga selalu dikelilingi orang-orang yang bisa memperlakukan kakak sebaik kakak memperlakukan mereka. semoga ketika kakak lelah, ada tempat untuk pulang dan bercerita. ketika kakak merasa nggak cukup baik, ada orang-orang yang mengingatkan betapa berharganya kakak. and when life gets a little too hard, i hope u never forget that u don't have to figure everything out all at once.</p>
+            <p>semoga tahun ini nggak cuma tentang pencapaian dan hal-hal besar yang berhasil kakak raih, tapi juga tentang hal-hal kecil yang bikin kakak merasa hidup ini menyenangkan. i hope u find happiness in places u never expected, meet people who genuinely care about u, and experience the kind of love and kindness that u've always given to others.</p>
+            <p>once again, happy new year, kak! thank u for being part of the good things i've encountered. please stay the way u are, keep that beautiful heart of urs, and never think that ur kindness goes unnoticed. u deserve every little good thing that life has to offer.</p>
+            <p class="signoff">always wishing the best for u, kak!</p>
+            <p class="signoff">-Rafly</p>
+            <p class="end-mark">✦ ✦ ✦</p>
+          </div>
+        </div>
+
+        <!-- sampul buku (bisa dipencet untuk membuka) -->
+        <div class="cover" id="cover" role="button" tabindex="0" aria-label="Pencet untuk membuka buku">
+          <div class="cover-face cover-front">
+            <p class="for">UNTUK</p>
+            <h2>Kak Mara</h2>
+            <svg class="cover-cat" viewBox="0 0 160 120" aria-hidden="true">
+              <circle cx="126" cy="26" r="14" fill="#f6e3ac"/>
+              <path d="M20 30 l2 5 5 .6 -3.7 3.4 1 4.9 -4.3-2.5 -4.3 2.5 1-4.9L13 35.6l5-.6Z" fill="#f2c96d"/>
+              <path d="M104 52 l1.6 4 4.2.5 -3.1 2.9.9 4.1 -3.6-2.1 -3.6 2.1.9-4.1 -3.1-2.9 4.2-.5Z" fill="#f2c96d"/>
+              <path d="M112 104 C132 100 134 76 120 66 C132 82 126 96 110 96Z" fill="#e8e2d4"/>
+              <ellipse cx="72" cy="94" rx="36" ry="22" fill="#fbf7ec"/>
+              <path d="M46 52 L42 28 L66 42Z" fill="#fbf7ec"/><path d="M98 52 L102 28 L78 42Z" fill="#fbf7ec"/>
+              <path d="M49 48 L47 35 L60 43Z" fill="#ffc4d6"/><path d="M95 48 L97 35 L84 43Z" fill="#ffc4d6"/>
+              <circle cx="72" cy="60" r="28" fill="#fffdf6"/>
+              <path d="M72 8 L57 40 L87 40Z" fill="#ff9ec4"/><circle cx="72" cy="10" r="5.5" fill="#f2c96d"/>
+              <circle cx="62" cy="60" r="3.4" fill="#33304a"/><circle cx="82" cy="60" r="3.4" fill="#33304a"/>
+              <path d="M69 67 q3 3 6 0" stroke="#33304a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="53" cy="67" r="5" fill="#ffc4d6"/><circle cx="91" cy="67" r="5" fill="#ffc4d6"/>
+            </svg>
+            <p class="open-hint">click me</p>
+          </div>
+          <div class="cover-face cover-back">
+            <svg class="inside-cat" viewBox="0 0 160 120" aria-hidden="true">
+              <circle cx="128" cy="24" r="13" fill="#f6e3ac"/>
+              <path d="M18 26 l2 5 5 .6 -3.7 3.4 1 4.9 -4.3-2.5 -4.3 2.5 1-4.9L11 31.6l5-.6Z" fill="#d9a94e"/>
+              <ellipse cx="72" cy="94" rx="36" ry="22" fill="#f49b3f"/>
+              <path d="M46 52 L42 28 L66 42Z" fill="#f49b3f"/><path d="M98 52 L102 28 L78 42Z" fill="#f49b3f"/>
+              <circle cx="72" cy="60" r="28" fill="#f7a94e"/>
+              <path d="M72 8 L57 40 L87 40Z" fill="#7fe3d0"/><circle cx="72" cy="10" r="5.5" fill="#ff9ec4"/>
+              <path d="M56 60 q6 -6 12 0 M76 60 q6 -6 12 0" stroke="#33304a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M69 68 q3 3 6 0" stroke="#33304a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="52" cy="68" r="5" fill="#ffb3a0"/><circle cx="92" cy="68" r="5" fill="#ffb3a0"/>
+            </svg>
+            <div class="gold-line"></div>
+            <p>selamat tahun baru, kak. surat kecil ini memang ditulis buat kakak.</p>
+            <div class="gold-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="close-book" type="button">done baca</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var body=document.body;
+
+  /* ---------- bintang & awan ---------- */
+  var stars=document.getElementById('stars');
+  for(var i=0;i<150;i++){
+    var s=document.createElement('i');
+    var size=(Math.random()*2.2+0.8).toFixed(1);
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*82)+'%';
+    s.style.setProperty('--tw',(2+Math.random()*3.4).toFixed(2)+'s');
+    s.style.animationDelay=(Math.random()*3)+'s';
+    if(Math.random()<0.16) s.style.background='#ffe3a3';
+    stars.appendChild(s);
+  }
+  var cloudSpecs=[
+    {top:'9vh', w:340,h:64,dur:95, delay:-30},
+    {top:'20vh',w:260,h:50,dur:120,delay:-80},
+    {top:'34vh',w:420,h:76,dur:140,delay:-55},
+    {top:'58vh',w:300,h:56,dur:110,delay:-15},
+    {top:'72vh',w:460,h:84,dur:160,delay:-110}
+  ];
+  cloudSpecs.forEach(function(c){
+    var el=document.createElement('div');
+    el.className='cloud';
+    el.style.top=c.top; el.style.left='0';
+    el.style.width=c.w+'px'; el.style.height=c.h+'px';
+    el.style.animationDuration=c.dur+'s';
+    el.style.animationDelay=c.delay+'s';
+    body.appendChild(el);
+  });
+
+  /* ---------- kembang api ---------- */
+  var canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+  var particles=[],fwTimer=null;
+  function sizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight;}
+  sizeCanvas(); addEventListener('resize',sizeCanvas);
+  var COLORS=['#f2c96d','#ffe3a3','#ff9ec4','#7fe3d0','#b7a6ff','#ffffff','#ff8a7a'];
+  function burst(x,y,big){
+    var color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    var n=big?130:80;
+    for(var j=0;j<n;j++){
+      var a=(Math.PI*2*j)/n+Math.random()*0.25;
+      var v=(big?5.6:4.2)*(0.45+Math.random()*0.75);
+      particles.push({
+        x:x,y:y,px:x,py:y,
+        vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+        life:1,decay:0.008+Math.random()*0.009,
+        color:Math.random()<0.25?'#ffffff':color,
+        r:1.4+Math.random()*1.8
+      });
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles=particles.filter(function(p){return p.life>0;});
+    particles.forEach(function(p){
+      p.px=p.x;p.py=p.y;
+      p.x+=p.vx;p.y+=p.vy;
+      p.vy+=0.045;p.vx*=0.985;p.vy*=0.992;
+      p.life-=p.decay;
+      ctx.globalAlpha=Math.max(p.life,0);
+      ctx.strokeStyle=p.color;ctx.lineWidth=p.r;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function celebrate(){
+    var w=innerWidth,h=innerHeight;
+    burst(w*0.5,h*0.3,true);
+    setTimeout(function(){burst(w*0.22,h*0.22,false);},260);
+    setTimeout(function(){burst(w*0.78,h*0.2,false);},480);
+    setTimeout(function(){burst(w*0.36,h*0.14,false);},760);
+    setTimeout(function(){burst(w*0.64,h*0.16,true);},1020);
+    clearInterval(fwTimer);
+    fwTimer=setInterval(function(){
+      if(!document.getElementById('stage-rocket').classList.contains('active'))return;
+      burst(innerWidth*(0.12+Math.random()*0.76),innerHeight*(0.1+Math.random()*0.3),Math.random()<0.3);
+    },2400);
+  }
+
+  /* ---------- lagu ---------- */
+  var lagu=document.getElementById('lagu');
+  var musicBtn=document.getElementById('music-btn');
+  function syncMusicBtn(){
+    musicBtn.classList.toggle('playing',!lagu.paused);
+    musicBtn.textContent=lagu.paused?'♪':'♫';
+  }
+  lagu.addEventListener('play',syncMusicBtn);
+  lagu.addEventListener('pause',syncMusicBtn);
+  musicBtn.addEventListener('click',function(){
+    if(lagu.paused){lagu.play().catch(function(){});}else{lagu.pause();}
+  });
+
+  /* ---------- roket meluncur ---------- */
+  var launched=false;
+  document.getElementById('rocket-btn').addEventListener('click',function(){
+    if(launched)return;
+    launched=true;
+    body.classList.add('launched');
+    /* lagu langsung terputar begitu roket dipencet */
+    lagu.play().catch(function(){});
+    setTimeout(function(){
+      celebrate();
+      body.classList.add('celebrated');
+    },1250);
+  });
+
+  /* ---------- pindah slide ---------- */
+  var stageRocket=document.getElementById('stage-rocket');
+  var stageBook=document.getElementById('stage-book');
+  var bookZone=document.getElementById('book-zone');
+  var shelfCaption=document.getElementById('shelf-caption');
+  var bookCaption=document.getElementById('book-caption');
+  var presented=false,presentTimer=null;
+
+  document.getElementById('to-book').addEventListener('click',function(){
+    stageRocket.classList.remove('active');
+    stageBook.classList.add('active');
+    if(!presented){
+      /* rak ditampilkan dulu sebentar, lalu bukunya langsung diberikan */
+      presentTimer=setTimeout(presentBook,1700);
+    }
+  });
+  var homeBtn=document.getElementById('back-to-rocket');
+  homeBtn.addEventListener('click',function(){
+    clearTimeout(presentTimer);
+    homeBtn.classList.remove('ready');
+    stageBook.classList.remove('active');
+    stageRocket.classList.add('active');
+  });
+
+  /* ---------- rak buku ---------- */
+  var spineColors=['#7a3b4f','#2e5e6e','#8a5a33','#46548f','#5d7a3a','#93392e','#3a3f6e','#a06a2c','#6e3a63','#2c6e5a','#845ec2','#b3543f'];
+  function fillShelf(el,count,withSpecial){
+    for(var k=0;k<count;k++){
+      if(withSpecial&&k===Math.floor(count/2)){
+        var b=document.createElement('button');
+        b.type='button';b.id='special-spine';
+        b.setAttribute('aria-label','Buku untuk Kak Mara, pencet untuk mengambilnya');
+        b.innerHTML='<span class="star">✦</span><span>untuk kak mara</span>';
+        b.addEventListener('click',function(){
+          clearTimeout(presentTimer);
+          presentBook();
+        });
+        el.appendChild(b);
+        continue;
+      }
+      var d=document.createElement('div');
+      d.className='spine'+(k===count-2?' lean':'');
+      d.style.width=(26+Math.random()*20)+'px';
+      d.style.height=(150+Math.random()*52)+'px';
+      d.style.background='linear-gradient(180deg,'+spineColors[Math.floor(Math.random()*spineColors.length)]+',rgba(0,0,0,.28))';
+      d.style.backgroundColor=spineColors[Math.floor(Math.random()*spineColors.length)];
+      el.appendChild(d);
+    }
+    if(!withSpecial){
+      var plant=document.createElement('div');
+      plant.className='plant';
+      plant.innerHTML='<svg viewBox="0 0 60 90"><path d="M30 52 C18 34 8 32 4 18 C18 18 28 28 30 44 C32 26 42 14 56 12 C54 28 44 42 32 50Z" fill="#3f7a52"/><path d="M30 52 C26 38 28 24 36 12 C42 26 40 42 32 52Z" fill="#4c9063"/><path d="M14 54 h32 l-4 32 a4 4 0 0 1 -4 3 H22 a4 4 0 0 1 -4 -3Z" fill="#a85f3d"/><rect x="11" y="50" width="38" height="8" rx="3" fill="#c0744c"/></svg>';
+      el.appendChild(plant);
+    }
+  }
+  fillShelf(document.getElementById('shelf-main'),11,true);
+  fillShelf(document.getElementById('shelf-second'),9,false);
+
+  /* ---------- buku: diberikan, dibuka, ditutup, kembali ke rak ---------- */
+  function presentBook(){
+    if(presented)return;
+    presented=true;
+    homeBtn.classList.remove('ready');
+    bookZone.classList.remove('returning','open');
+    bookZone.classList.add('present','arriving');
+    bookZone.setAttribute('aria-hidden','false');
+    body.classList.add('book-out');
+    bookCaption.textContent='ini bukunya, kak.';
+    shelfCaption.textContent='…';
+    setTimeout(function(){bookZone.classList.remove('arriving');},1000);
+  }
+  var cover=document.getElementById('cover');
+  function openBook(){
+    if(bookZone.classList.contains('open'))return;
+    document.getElementById('letter-scroll').scrollTop=0;
+    bookZone.classList.add('open');
+  }
+  cover.addEventListener('click',openBook);
+  cover.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook();}
+  });
+  document.getElementById('close-book').addEventListener('click',function(){
+    /* buku tertutup lagi, lalu kembali ke rak */
+    bookZone.classList.remove('open');
+    setTimeout(function(){
+      bookZone.classList.add('returning');
+      setTimeout(function(){
+        bookZone.classList.remove('present','returning');
+        bookZone.setAttribute('aria-hidden','true');
+        body.classList.remove('book-out');
+        presented=false;
+        shelfCaption.textContent='klik bukunya lagi kalau mau baca ulang';
+        /* tombol pulang menyala, biar nggak stuck di rak */
+        homeBtn.classList.add('ready');
+        homeBtn.focus({preventScroll:true});
+      },980);
+    },1150);
+  });
+})();
+</script>
+</body>
+</html>
